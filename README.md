@@ -1,31 +1,33 @@
-# Python + Jupyter Starter
+# Python practice
 
-A beginner-friendly workspace for Python practice and data exploration.
+This is where I'm keeping my Python and Jupyter practice as I get started. I'll add notebooks here as I work through examples and try things out.
 
-## 1. Install the tools (Windows)
+## Setup (Windows)
 
-Install Python and Git from their official websites, or use Windows Package Manager:
+First, install Python and Git if they aren't already on your computer.
+
+You can install them with Windows Package Manager:
 
 ```powershell
 winget install -e --id Python.Python.3.13
 winget install -e --id Git.Git
 ```
 
-Close and reopen PowerShell, then verify:
+Close and reopen PowerShell, then check that both commands work:
 
 ```powershell
 python --version
 git --version
 ```
 
-## 2. Clone this repository
+## Get the project
 
 ```powershell
 git clone https://github.com/GOATIK-J/python-jupyter-starter.git
 cd python-jupyter-starter
 ```
 
-## 3. Create an environment and install dependencies
+Create a virtual environment and install the packages:
 
 ```powershell
 python -m venv .venv
@@ -34,33 +36,36 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-If PowerShell blocks activation, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then activate again.
+If PowerShell doesn't allow the activation command, you may need to run this once:
 
-## 4. Launch JupyterLab
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+## Open the notebook
+
+Run:
 
 ```powershell
 jupyter lab
 ```
 
-Open `notebooks/01-python-starter.ipynb` from the JupyterLab file browser and run the cells from top to bottom.
+In the browser tab that opens, go to `notebooks/01-python-starter.ipynb`. Run the cells one by one.
 
-## 5. Save your work with Git
+## Files
+
+- `notebooks/` — Jupyter notebooks
+- `requirements.txt` — packages used in the notebooks
+- `.gitignore` — files that shouldn't be committed
+
+## Saving changes
+
+After making changes to a notebook:
 
 ```powershell
 git add .
-git commit -m "Add my first notebook experiments"
+git commit -m "Update Python practice notebook"
 git push
 ```
 
-## Project structure
-
-```text
-python-jupyter-starter/
-├── notebooks/
-│   └── 01-python-starter.ipynb
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
-
-The notebook uses a tiny illustrative dataset; replace it with your own data as you learn.
+The data in the first notebook is made up for practice. It isn't a real dataset.
